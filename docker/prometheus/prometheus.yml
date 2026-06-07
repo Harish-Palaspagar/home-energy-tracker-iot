@@ -1,0 +1,46 @@
+# Scrape Spring Boot apps when they run on the host or in Docker containers
+# Prometheus uses host.docker.internal for services running on the host
+# and direct container names for services running in docker-compose
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: [ "localhost:9090" ]
+
+  - job_name: user-service
+    metrics_path: /api/v1/actuator/prometheus
+    static_configs:
+      - targets: [ "host.docker.internal:5001" ]
+
+  - job_name: device-service
+    metrics_path: /api/v1/actuator/prometheus
+    static_configs:
+      - targets: [ "host.docker.internal:5002" ]
+
+  - job_name: ingestion-service
+    metrics_path: /api/v1/actuator/prometheus
+    static_configs:
+      - targets: [ "host.docker.internal:5003" ]
+
+  - job_name: usage-service
+    metrics_path: /api/v1/actuator/prometheus
+    static_configs:
+      - targets: [ "host.docker.internal:5004" ]
+
+  - job_name: alert-service
+    metrics_path: /api/v1/actuator/prometheus
+    static_configs:
+      - targets: [ "host.docker.internal:5005" ]
+
+  - job_name: insight-service
+    metrics_path: /api/v1/actuator/prometheus
+    static_configs:
+      - targets: [ "host.docker.internal:5006" ]
+
+  - job_name: api-gateway
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: [ "host.docker.internal:9000" ]
